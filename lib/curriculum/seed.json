@@ -1,0 +1,792 @@
+{
+  "modules": [
+    {
+      "id": "m0",
+      "title": "Module 0 — Orientation",
+      "description": "Get hands-on with ArcGIS Online: load real data, explore the Map Viewer, and build your first apps.",
+      "exercises": [
+        {
+          "id": "ex1",
+          "title": "Add an open dataset to Map Viewer",
+          "prompt": "Add the NYC MTA subway stations GeoJSON (from NYC Open Data) to ArcGIS Online Map Viewer. Explore the symbology options and the attribute table. Try symbolizing by at least two different fields and notice how the map reads differently.\n\nWhen you're done exploring, complete the explain-it-back gate below.",
+          "gates": [
+            "explain-it-back"
+          ],
+          "conceptTags": [
+            "attribute-table",
+            "symbology",
+            "feature-layer"
+          ],
+          "estimatedMinutes": 45,
+          "accountTier": "public-free",
+          "resources": [
+            {
+              "label": "ArcGIS Online help",
+              "url": "https://doc.arcgis.com/en/arcgis-online/"
+            },
+            {
+              "label": "Learn ArcGIS tutorials",
+              "url": "https://learn.arcgis.com/"
+            },
+            {
+              "label": "NYC Open Data",
+              "url": "https://opendata.cityofnewyork.us/"
+            }
+          ]
+        },
+        {
+          "id": "ex2",
+          "title": "Build an Experience Builder dashboard",
+          "prompt": "Build a simple Experience Builder app on top of your subway stations layer: a map panel, a list panel, and a filter. Before you touch Experience Builder, you'll write a spec for what panels and filters you want and why — that's the gate.",
+          "gates": [
+            "spec-before-code"
+          ],
+          "conceptTags": [
+            "experience-builder",
+            "web-app-config"
+          ],
+          "estimatedMinutes": 60,
+          "accountTier": "org-account",
+          "accountNote": "Experience Builder authoring requires an ArcGIS Online org account (21-day trial or Personal Use license). Not available on a free public account.",
+          "resources": [
+            {
+              "label": "Experience Builder docs",
+              "url": "https://doc.arcgis.com/en/experience-builder/"
+            },
+            {
+              "label": "Learn ArcGIS tutorials",
+              "url": "https://learn.arcgis.com/"
+            }
+          ]
+        },
+        {
+          "id": "ex3",
+          "title": "Publish a Survey123 form",
+          "prompt": "Build and publish a Survey123 form for reporting transit issues: issue type (choice list), description (text), and location (geopoint). Before you publish and submit a test response, predict how the responses will be structured and stored — that's the gate.",
+          "gates": [
+            "predict-then-reveal"
+          ],
+          "conceptTags": [
+            "survey123",
+            "hosted-feature-layer"
+          ],
+          "estimatedMinutes": 45,
+          "accountTier": "org-account",
+          "accountNote": "Survey123 form publishing requires an org account. Not available on a free public account.",
+          "resources": [
+            {
+              "label": "Survey123 docs",
+              "url": "https://doc.arcgis.com/en/survey123/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "title": "Module 1 — Core spatial concepts",
+      "description": "Coordinate systems, projections, data models, and spatial indexing — the vocabulary and mental models everything else builds on.",
+      "exercises": [
+        {
+          "id": "ex1",
+          "title": "Coordinate systems & projections",
+          "prompt": "Before reading anything: write your best explanation of the difference between a geographic and a projected coordinate system, and why projection choice matters when you calculate area or distance. Then reveal the comparison.",
+          "gates": [
+            "predict-then-reveal"
+          ],
+          "conceptTags": [
+            "coordinate-systems",
+            "projections",
+            "geodesic-vs-planar"
+          ],
+          "estimatedMinutes": 30,
+          "accountTier": "none",
+          "resources": [
+            {
+              "label": "GeoPandas: managing projections",
+              "url": "https://geopandas.org/en/stable/docs/user_guide/projections.html"
+            },
+            {
+              "label": "Learn ArcGIS tutorials",
+              "url": "https://learn.arcgis.com/"
+            }
+          ]
+        },
+        {
+          "id": "ex2",
+          "title": "Vector vs raster data models",
+          "prompt": "Write your best guess: what distinguishes vector from raster data, and when would you choose one over the other for a transit analysis? Then reveal the comparison.",
+          "gates": [
+            "predict-then-reveal"
+          ],
+          "conceptTags": [
+            "vector-vs-raster"
+          ],
+          "estimatedMinutes": 20,
+          "accountTier": "none",
+          "resources": [
+            {
+              "label": "Learn ArcGIS tutorials",
+              "url": "https://learn.arcgis.com/"
+            },
+            {
+              "label": "ArcGIS Online help",
+              "url": "https://doc.arcgis.com/en/arcgis-online/"
+            }
+          ]
+        },
+        {
+          "id": "ex3",
+          "title": "Spatial indexing — Esri vocabulary pass",
+          "prompt": "You already know spatial indexing from H3 and PostGIS. This is a vocabulary-translation pass: predict how Esri talks about spatial indexes (what terms, where they show up in hosted feature layers), then reveal.",
+          "gates": [
+            "predict-then-reveal"
+          ],
+          "conceptTags": [
+            "spatial-indexing"
+          ],
+          "estimatedMinutes": 15,
+          "accountTier": "none",
+          "resources": [
+            {
+              "label": "ArcGIS Online help",
+              "url": "https://doc.arcgis.com/en/arcgis-online/"
+            },
+            {
+              "label": "ArcGIS REST API docs",
+              "url": "https://developers.arcgis.com/rest/"
+            }
+          ]
+        },
+        {
+          "id": "ex4",
+          "title": "Seeded bug: the projection trap",
+          "prompt": "You'll get a short Python script (GeoPandas — tools you already know) that buffers points and computes areas, but it has 1–3 deliberate bugs related to projection choice. The expected behavior is described in the exercise. Find and fix the bugs.",
+          "gates": [
+            "seeded-bug"
+          ],
+          "conceptTags": [
+            "projections",
+            "geodesic-vs-planar",
+            "crs-transformation"
+          ],
+          "estimatedMinutes": 30,
+          "accountTier": "none",
+          "bugContext": "A GeoPandas script that loads point data in EPSG:4326, buffers each point by a distance in meters, and computes buffer areas in square kilometers. Typical bug categories: buffering in a geographic CRS (degrees treated as meters), computing area in EPSG:4326, wrong EPSG code for the study area, missing to_crs before a metric operation.",
+          "resources": [
+            {
+              "label": "GeoPandas docs",
+              "url": "https://geopandas.org/en/stable/docs.html"
+            },
+            {
+              "label": "GeoPandas: managing projections",
+              "url": "https://geopandas.org/en/stable/docs/user_guide/projections.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Module 2 — ArcGIS Online geoprocessing & analysis",
+      "description": "Map Viewer's Perform Analysis tools: buffer, aggregate, overlay, drive-time. How Online analysis maps conceptually to desktop geoprocessing.",
+      "exercises": [
+        {
+          "id": "ex1",
+          "title": "Spec a small analysis task",
+          "prompt": "Task: find how many subway stations fall within a 10-minute walk of a set of points of interest. Before running anything in Map Viewer, write a spec: which analysis tools, in what order, with what parameters, and what the output layers will be. The gate reviews your spec before you run it.",
+          "gates": [
+            "spec-before-code"
+          ],
+          "conceptTags": [
+            "buffer-analysis",
+            "overlay-analysis",
+            "walk-time-areas"
+          ],
+          "estimatedMinutes": 45,
+          "accountTier": "org-account",
+          "accountNote": "Map Viewer's Perform Analysis tools consume credits and require an org account. On a free setup, do the equivalent analysis in Module 3 with the arcgis Python package or GeoPandas instead.",
+          "resources": [
+            {
+              "label": "ArcGIS Online help",
+              "url": "https://doc.arcgis.com/en/arcgis-online/"
+            },
+            {
+              "label": "Learn ArcGIS tutorials",
+              "url": "https://learn.arcgis.com/"
+            }
+          ]
+        },
+        {
+          "id": "ex2",
+          "title": "Predict an analysis tool's output",
+          "prompt": "Pick an analysis tool you haven't used (e.g. Aggregate Points). Before running it, predict exactly what the output layer will look like: geometry type, fields added, how inputs map to outputs. Then run it and reveal the comparison.",
+          "gates": [
+            "predict-then-reveal"
+          ],
+          "conceptTags": [
+            "aggregate-points",
+            "analysis-outputs"
+          ],
+          "estimatedMinutes": 30,
+          "accountTier": "org-account",
+          "accountNote": "Requires credits/org account. If unavailable, predict against the tool's documentation instead of a live run.",
+          "resources": [
+            {
+              "label": "ArcGIS Online help",
+              "url": "https://doc.arcgis.com/en/arcgis-online/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "Module 3 — ArcGIS Python & spatial analysis",
+      "description": "The arcgis Python package (ArcGIS API for Python) — not ArcPy. Authentication, feature layers, spatial dataframes, analysis, and bridging to your GeoPandas/H3/PostGIS stack.",
+      "exercises": [
+        {
+          "id": "ex1",
+          "title": "Automation basics: auth + query feature layers",
+          "prompt": "From a local Python environment, authenticate to ArcGIS Online with the arcgis package, connect to a public feature layer, and query features into memory. Write your spec first: what objects you'll use (GIS, FeatureLayer, query), what auth method, and what the query result will look like.",
+          "gates": [
+            "spec-before-code"
+          ],
+          "conceptTags": [
+            "arcgis-python-auth",
+            "feature-layer-query"
+          ],
+          "estimatedMinutes": 45,
+          "accountTier": "location-platform-free",
+          "resources": [
+            {
+              "label": "ArcGIS API for Python docs",
+              "url": "https://developers.arcgis.com/python/"
+            },
+            {
+              "label": "ArcGIS Location Platform",
+              "url": "https://location.arcgis.com/"
+            }
+          ]
+        },
+        {
+          "id": "ex2",
+          "title": "Seeded bug: broken feature layer script",
+          "prompt": "You'll get a short arcgis-package script that queries a feature layer and runs a simple analysis, with 1–3 deliberate bugs. Expected behavior is described. Find and fix them.",
+          "gates": [
+            "seeded-bug"
+          ],
+          "conceptTags": [
+            "feature-layer-query",
+            "spatial-reference-params",
+            "arcgis-python-auth"
+          ],
+          "estimatedMinutes": 30,
+          "accountTier": "none",
+          "bugContext": "A Python script using the arcgis package: GIS() connection, FeatureLayer from a URL, layer.query() with out_fields / where / out_sr, converting to a spatially enabled dataframe. Typical bug categories: wrong layer index on a FeatureLayerCollection, wrong out_sr causing misplaced geometry, where-clause quoting bugs, using .df instead of .sdf, auth token misuse.",
+          "resources": [
+            {
+              "label": "ArcGIS API for Python docs",
+              "url": "https://developers.arcgis.com/python/"
+            }
+          ]
+        },
+        {
+          "id": "ex3",
+          "title": "Spatial DataFrame analysis for insight",
+          "prompt": "Use the GeoAccessor / spatially enabled DataFrame to answer an actual question about a transit dataset (e.g. which neighborhoods have the worst station coverage?). Spec first: the question, the data, the analysis steps (spatial join / nearest neighbor / aggregation), and what the answer will look like.",
+          "gates": [
+            "spec-before-code",
+            "explain-it-back"
+          ],
+          "conceptTags": [
+            "spatial-dataframe",
+            "spatial-join",
+            "nearest-neighbor"
+          ],
+          "estimatedMinutes": 90,
+          "accountTier": "location-platform-free",
+          "resources": [
+            {
+              "label": "ArcGIS API for Python docs",
+              "url": "https://developers.arcgis.com/python/"
+            }
+          ]
+        },
+        {
+          "id": "ex4",
+          "title": "ArcGIS Notebooks",
+          "prompt": "Build one hosted notebook in ArcGIS Online that goes raw data → analysis → published output layer. Spec the notebook's sections first. If you don't have notebook access on your account tier, do the identical flow in local Jupyter and publish the result with the arcgis package.",
+          "gates": [
+            "spec-before-code"
+          ],
+          "conceptTags": [
+            "arcgis-notebooks",
+            "publish-feature-layer"
+          ],
+          "estimatedMinutes": 90,
+          "accountTier": "org-account",
+          "accountNote": "Hosted ArcGIS Notebooks require an org account. The local-Jupyter fallback works on the Location Platform free tier.",
+          "resources": [
+            {
+              "label": "ArcGIS API for Python docs",
+              "url": "https://developers.arcgis.com/python/"
+            },
+            {
+              "label": "ArcGIS Online help",
+              "url": "https://doc.arcgis.com/en/arcgis-online/"
+            }
+          ]
+        },
+        {
+          "id": "ex5",
+          "title": "The bridge: arcgis ↔ GeoPandas/H3",
+          "prompt": "Pull a hosted feature service into a GeoPandas dataframe, run an analysis with your own toolchain (GeoPandas / H3 as in Saktoo), and push the result back to ArcGIS Online as a new layer. This is your differentiator skill. Spec the round-trip first, then explain back what conversions happen at each boundary.",
+          "gates": [
+            "spec-before-code",
+            "explain-it-back"
+          ],
+          "conceptTags": [
+            "sdf-geopandas-bridge",
+            "publish-feature-layer",
+            "crs-transformation"
+          ],
+          "estimatedMinutes": 90,
+          "accountTier": "location-platform-free",
+          "resources": [
+            {
+              "label": "ArcGIS API for Python docs",
+              "url": "https://developers.arcgis.com/python/"
+            },
+            {
+              "label": "GeoPandas docs",
+              "url": "https://geopandas.org/en/stable/docs.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-5",
+      "title": "Module 3.5 — Communicating insights & light web dev",
+      "description": "Dashboards, charts, and a first custom web map with the ArcGIS API for JavaScript. Insights only matter if someone else can understand them.",
+      "exercises": [
+        {
+          "id": "ex1",
+          "title": "Visualize an analysis result",
+          "prompt": "Take an output from Module 3 and build a visualization a non-GIS person can read: an ArcGIS Dashboard, or matplotlib/plotly charts straight off the spatial dataframe. Spec the audience, the one question the viz answers, and the chart/panel choices first.",
+          "gates": [
+            "spec-before-code"
+          ],
+          "conceptTags": [
+            "dashboards",
+            "insight-communication"
+          ],
+          "estimatedMinutes": 60,
+          "accountTier": "location-platform-free",
+          "accountNote": "ArcGIS Dashboards need an org account; the matplotlib/plotly path is fully free.",
+          "resources": [
+            {
+              "label": "ArcGIS Dashboards docs",
+              "url": "https://doc.arcgis.com/en/dashboards/"
+            },
+            {
+              "label": "ArcGIS API for Python docs",
+              "url": "https://developers.arcgis.com/python/"
+            }
+          ]
+        },
+        {
+          "id": "ex2",
+          "title": "First ArcGIS JS API web map",
+          "prompt": "Build a minimal custom web map with the ArcGIS Maps SDK for JavaScript: load a basemap, add your feature layer, add a popup. Spec the page structure and API pieces first. Then explain back: when would you reach for a custom JS app vs an out-of-the-box ArcGIS viewer?",
+          "gates": [
+            "spec-before-code",
+            "explain-it-back"
+          ],
+          "conceptTags": [
+            "arcgis-js-api",
+            "web-map-vs-app"
+          ],
+          "estimatedMinutes": 90,
+          "accountTier": "location-platform-free",
+          "resources": [
+            {
+              "label": "ArcGIS Maps SDK for JavaScript",
+              "url": "https://developers.arcgis.com/javascript/latest/"
+            },
+            {
+              "label": "ArcGIS Location Platform",
+              "url": "https://location.arcgis.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "Module 4 — ArcGIS Online / Enterprise & REST API",
+      "description": "What's actually under the hood: hosted feature services, web maps, and the ArcGIS REST API called directly.",
+      "exercises": [
+        {
+          "id": "ex1",
+          "title": "Query a feature service over raw REST",
+          "prompt": "Call a public feature service's REST endpoint directly (curl or requests — no arcgis package). Before you look at the response, predict its JSON structure: top-level keys, how geometries are encoded, how field metadata appears. Then reveal.",
+          "gates": [
+            "predict-then-reveal"
+          ],
+          "conceptTags": [
+            "rest-api",
+            "feature-service-json",
+            "esri-json-vs-geojson"
+          ],
+          "estimatedMinutes": 45,
+          "accountTier": "none",
+          "resources": [
+            {
+              "label": "ArcGIS REST API docs",
+              "url": "https://developers.arcgis.com/rest/"
+            }
+          ]
+        },
+        {
+          "id": "ex2",
+          "title": "Services vs layers vs web maps",
+          "prompt": "Untangle the item model: what's a hosted feature service, what's a layer, what's a web map, and how do they reference each other? Explore your own content's item JSON, then explain the relationships back in your own words.",
+          "gates": [
+            "explain-it-back"
+          ],
+          "conceptTags": [
+            "items-services-layers",
+            "web-map-json"
+          ],
+          "estimatedMinutes": 30,
+          "accountTier": "location-platform-free",
+          "resources": [
+            {
+              "label": "ArcGIS REST API docs",
+              "url": "https://developers.arcgis.com/rest/"
+            },
+            {
+              "label": "ArcGIS Online help",
+              "url": "https://doc.arcgis.com/en/arcgis-online/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "title": "Module 5 — Capstone",
+      "description": "A portfolio piece: real MTA data, a published feature service, a web map, and a spatial analysis that uses both the Esri platform and your own open-source toolchain.",
+      "exercises": [
+        {
+          "id": "ex1",
+          "title": "Capstone: transit accessibility analysis",
+          "prompt": "Ingest a real MTA dataset, publish a feature service, build a web map, and run one meaningful spatial analysis (e.g. walkshed / accessibility). Explicitly exercise the Module 3 bridge: pull with the arcgis package, analyze at least partly with GeoPandas/H3, publish results back. Full spec-before-code cycle for the whole project, then a final explain-it-back write-up polished enough to reuse as a portfolio/resume bullet.",
+          "gates": [
+            "spec-before-code",
+            "explain-it-back"
+          ],
+          "conceptTags": [
+            "capstone",
+            "publish-feature-layer",
+            "sdf-geopandas-bridge",
+            "walkshed-analysis"
+          ],
+          "estimatedMinutes": 300,
+          "accountTier": "location-platform-free",
+          "accountNote": "Publishing hosted layers works on the Location Platform free tier within the free storage allotment.",
+          "resources": [
+            {
+              "label": "MTA Open Data",
+              "url": "https://www.mta.info/open-data"
+            },
+            {
+              "label": "ArcGIS API for Python docs",
+              "url": "https://developers.arcgis.com/python/"
+            },
+            {
+              "label": "GeoPandas docs",
+              "url": "https://geopandas.org/en/stable/docs.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "tag": "attribute-table",
+      "label": "Attribute tables",
+      "reviewQuestions": [
+        "What is the relationship between a feature's geometry and its attribute table row?",
+        "Why would you symbolize a layer by one attribute field rather than another?"
+      ]
+    },
+    {
+      "tag": "symbology",
+      "label": "Symbology",
+      "reviewQuestions": [
+        "What's the difference between symbolizing by unique values vs by a graduated/continuous field?"
+      ]
+    },
+    {
+      "tag": "feature-layer",
+      "label": "Feature layers",
+      "reviewQuestions": [
+        "What is a hosted feature layer in ArcGIS Online, and how does it differ from a file you upload once?"
+      ]
+    },
+    {
+      "tag": "experience-builder",
+      "label": "Experience Builder",
+      "reviewQuestions": [
+        "When would you choose Experience Builder over a plain web map for sharing information?"
+      ]
+    },
+    {
+      "tag": "web-app-config",
+      "label": "Configurable web apps",
+      "reviewQuestions": [
+        "How do widgets in a configurable app connect to the data in a web map?"
+      ]
+    },
+    {
+      "tag": "survey123",
+      "label": "Survey123",
+      "reviewQuestions": [
+        "Where do Survey123 responses live, and in what data structure?"
+      ]
+    },
+    {
+      "tag": "hosted-feature-layer",
+      "label": "Hosted feature layers",
+      "reviewQuestions": [
+        "What happens under the hood when an app like Survey123 'creates a layer' for your data?"
+      ]
+    },
+    {
+      "tag": "coordinate-systems",
+      "label": "Coordinate systems",
+      "reviewQuestions": [
+        "What's the difference between a geographic and a projected coordinate system?",
+        "What does EPSG:4326 mean, and what are its units?"
+      ]
+    },
+    {
+      "tag": "projections",
+      "label": "Projections",
+      "reviewQuestions": [
+        "Why does projection choice matter for area and distance calculations?",
+        "Name a projection appropriate for area-accurate analysis in a single city, and why."
+      ]
+    },
+    {
+      "tag": "geodesic-vs-planar",
+      "label": "Geodesic vs planar operations",
+      "reviewQuestions": [
+        "What is the difference between a geodesic buffer and a planar buffer, and when does it matter?"
+      ]
+    },
+    {
+      "tag": "vector-vs-raster",
+      "label": "Vector vs raster",
+      "reviewQuestions": [
+        "What distinguishes vector from raster data, and give one analysis where each is the better fit."
+      ]
+    },
+    {
+      "tag": "spatial-indexing",
+      "label": "Spatial indexing",
+      "reviewQuestions": [
+        "What does a spatial index do, and why does it make spatial queries faster?",
+        "How does H3 differ from an R-tree-style spatial index in what it's good at?"
+      ]
+    },
+    {
+      "tag": "crs-transformation",
+      "label": "CRS transformation",
+      "reviewQuestions": [
+        "In GeoPandas, what's the difference between set_crs and to_crs, and when is each correct?"
+      ]
+    },
+    {
+      "tag": "buffer-analysis",
+      "label": "Buffer analysis",
+      "reviewQuestions": [
+        "What inputs and parameters does a buffer analysis need, and what does its output layer contain?"
+      ]
+    },
+    {
+      "tag": "overlay-analysis",
+      "label": "Overlay analysis",
+      "reviewQuestions": [
+        "What's the difference between an intersect and a union overlay, in terms of the output features?"
+      ]
+    },
+    {
+      "tag": "walk-time-areas",
+      "label": "Walk/drive-time areas",
+      "reviewQuestions": [
+        "Why is a 10-minute walk-time area different from a 800m buffer, and when does the difference matter?"
+      ]
+    },
+    {
+      "tag": "aggregate-points",
+      "label": "Aggregate points",
+      "reviewQuestions": [
+        "What does an aggregate-points analysis produce, and what geometry does the output have?"
+      ]
+    },
+    {
+      "tag": "analysis-outputs",
+      "label": "Analysis tool outputs",
+      "reviewQuestions": [
+        "When an ArcGIS Online analysis tool runs, where does the output live and who owns it?"
+      ]
+    },
+    {
+      "tag": "arcgis-python-auth",
+      "label": "arcgis package authentication",
+      "reviewQuestions": [
+        "Name two ways to authenticate GIS() in the arcgis Python package, and when you'd use each."
+      ]
+    },
+    {
+      "tag": "feature-layer-query",
+      "label": "Feature layer queries",
+      "reviewQuestions": [
+        "In layer.query(), what do the where, out_fields, and out_sr parameters control?"
+      ]
+    },
+    {
+      "tag": "spatial-reference-params",
+      "label": "Spatial reference parameters",
+      "reviewQuestions": [
+        "What goes wrong if you request query results in the wrong out_sr and then run a metric calculation?"
+      ]
+    },
+    {
+      "tag": "spatial-dataframe",
+      "label": "Spatially enabled DataFrames",
+      "reviewQuestions": [
+        "What does the GeoAccessor add to a pandas DataFrame, and how do you get one from a feature layer?"
+      ]
+    },
+    {
+      "tag": "spatial-join",
+      "label": "Spatial joins",
+      "reviewQuestions": [
+        "What's the difference between a spatial join with 'within' vs 'intersects' predicates?"
+      ]
+    },
+    {
+      "tag": "nearest-neighbor",
+      "label": "Nearest-neighbor analysis",
+      "reviewQuestions": [
+        "How would you compute distance-to-nearest-station for every block in a city, and what CRS considerations apply?"
+      ]
+    },
+    {
+      "tag": "arcgis-notebooks",
+      "label": "ArcGIS Notebooks",
+      "reviewQuestions": [
+        "What does a hosted ArcGIS Notebook give you that a local Jupyter notebook doesn't, and vice versa?"
+      ]
+    },
+    {
+      "tag": "publish-feature-layer",
+      "label": "Publishing feature layers",
+      "reviewQuestions": [
+        "Describe the steps to publish a local dataframe as a hosted feature layer with the arcgis package."
+      ]
+    },
+    {
+      "tag": "sdf-geopandas-bridge",
+      "label": "arcgis ↔ GeoPandas bridge",
+      "reviewQuestions": [
+        "What conversions happen when you move data from a spatially enabled DataFrame to a GeoDataFrame and back?",
+        "Why is fluency in both Esri and open-source GIS toolchains a differentiator?"
+      ]
+    },
+    {
+      "tag": "dashboards",
+      "label": "Dashboards",
+      "reviewQuestions": [
+        "What makes a dashboard readable to a non-GIS audience? Name two concrete choices."
+      ]
+    },
+    {
+      "tag": "insight-communication",
+      "label": "Communicating insights",
+      "reviewQuestions": [
+        "Why does an analysis result need a 'so what' framing, and what does that look like for a transit example?"
+      ]
+    },
+    {
+      "tag": "arcgis-js-api",
+      "label": "ArcGIS Maps SDK for JavaScript",
+      "reviewQuestions": [
+        "What are the minimal pieces needed to render a feature layer in the ArcGIS JS SDK?"
+      ]
+    },
+    {
+      "tag": "web-map-vs-app",
+      "label": "Custom app vs out-of-the-box viewer",
+      "reviewQuestions": [
+        "When is a custom JS app worth building instead of using an out-of-the-box ArcGIS viewer?"
+      ]
+    },
+    {
+      "tag": "rest-api",
+      "label": "ArcGIS REST API",
+      "reviewQuestions": [
+        "What does the /query endpoint of a feature service take and return?",
+        "How do you page through more results than maxRecordCount in a REST query?"
+      ]
+    },
+    {
+      "tag": "feature-service-json",
+      "label": "Feature service JSON",
+      "reviewQuestions": [
+        "What top-level keys does a feature service query response contain?"
+      ]
+    },
+    {
+      "tag": "esri-json-vs-geojson",
+      "label": "Esri JSON vs GeoJSON",
+      "reviewQuestions": [
+        "Name two structural differences between Esri JSON geometry and GeoJSON geometry."
+      ]
+    },
+    {
+      "tag": "items-services-layers",
+      "label": "Items, services, and layers",
+      "reviewQuestions": [
+        "In ArcGIS Online, how do items, services, layers, and web maps reference each other?"
+      ]
+    },
+    {
+      "tag": "web-map-json",
+      "label": "Web map JSON",
+      "reviewQuestions": [
+        "What does a web map's JSON definition contain, and what does it reference rather than contain?"
+      ]
+    },
+    {
+      "tag": "capstone",
+      "label": "Capstone synthesis",
+      "reviewQuestions": [
+        "Summarize your capstone: data, analysis, platforms used, and the one-sentence insight."
+      ]
+    },
+    {
+      "tag": "walkshed-analysis",
+      "label": "Walkshed analysis",
+      "reviewQuestions": [
+        "What data and steps do you need for a walkshed (network-based accessibility) analysis?"
+      ]
+    }
+  ]
+}
